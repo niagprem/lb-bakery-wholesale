@@ -83,7 +83,8 @@ function normalizeProductGroups(categoryProducts) {
       optionName: product.optionName,
       specifications: product.specifications,
       price: product.price,
-      salesUnit: product.salesUnit
+      salesUnit: product.salesUnit,
+      box: product.box
     };
 
     if (existingIndex === undefined) {
@@ -111,6 +112,7 @@ function normalizeProductGroups(categoryProducts) {
 }
 
 function ProductCard({ product }) {
+  const isMuffin = product.category === "Muffins";
   const hasMultipleOptions = product.options?.length > 1;
   const singleOption = product.options?.length === 1 ? product.options[0] : product;
   const imageSrc = imagePathFor(product.imageFilename);
@@ -126,9 +128,11 @@ function ProductCard({ product }) {
           className="h-full w-full object-cover object-center"
         />
       </div>
-      <div className="space-y-1 p-5">
+      <div className={isMuffin ? "space-y-1 p-5 font-[Arial,sans-serif]" : "space-y-1 p-5"}>
         <div>
-          <h3 className="text-2xl font-black leading-[1.08] text-[#201913]">
+          <h3 className={isMuffin
+            ? "min-h-[48px] text-[20px] font-semibold leading-6 text-[#201913]"
+            : "text-2xl font-black leading-[1.08] text-[#201913]"}>
             {product.productName}
           </h3>
         </div>
@@ -139,15 +143,29 @@ function ProductCard({ product }) {
                 key={option.optionName}
                 className="border-t border-[#eadfce] pt-3 first:border-t-0 first:pt-0"
               >
-                <p className="text-sm font-black leading-tight text-[#201913]">
-                  {option.optionName}
-                </p>
-                <p className="text-xl font-black leading-none text-[#24180f]">
-                  {formatPrice(option.price, option.salesUnit)}
-                </p>
-                <p className="text-sm leading-tight text-[#5a4a3b]">
-                  {[option.specifications, option.salesUnit].filter(Boolean).join(" • ")}
-                </p>
+                {option.box ? (
+                  <>
+                    <div className="flex items-baseline justify-between gap-x-2 text-[16px] leading-5">
+                      <p className="font-medium text-[#201913]">
+                        {option.optionName} ({option.specifications})
+                      </p>
+                      <p className="shrink-0 whitespace-nowrap text-right font-semibold text-[#24180f]">
+                        &#3647;{option.box.piecePrice} / pc
+                      </p>
+                    </div>
+                    <p className="mt-1 text-[14px] font-normal leading-5 text-[#595959]">
+                      {option.box.pieces} pieces per box &middot; &#3647;{option.box.pieces * option.box.piecePrice} / box
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-sm font-black leading-tight text-[#201913]">{option.optionName}</p>
+                    <p className="text-xl font-black leading-none text-[#24180f]">{formatPrice(option.price)}</p>
+                    <p className="text-sm leading-tight text-[#5a4a3b]">
+                      {[option.specifications, option.salesUnit].filter(Boolean).join(" • ")}
+                    </p>
+                  </>
+                )}
               </div>
             ))}
             {product.note ? (

@@ -40,7 +40,7 @@ export const productCategories = [
     category: "Muffins",
     title: "Muffins",
     buttonLabel: "View All Muffins",
-    description: "Available Fresh or Frozen"
+    description: "Available Fresh or Frozen. Sold in complete boxes only."
   },
   {
     category: "Desserts",
@@ -53,6 +53,12 @@ export const productCategories = [
 
 // Starter placeholder product entries. Replace these names, prices, specifications,
 // notes, and image filenames with the final LB Bakery catalog when ready.
+// Price in THB per piece and number of pieces in one complete box.
+const muffinBoxes = {
+  snack: { piecePrice: 16, pieces: 12 },
+  full: { piecePrice: 25, pieces: 6 }
+};
+
 export const products = [
   {
     category: "Bagel",
@@ -235,9 +241,8 @@ export const products = [
     displayOrder: 1,
     productName: "Blueberry Crumble Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/blueberry-crumble-muffin.jpg"
@@ -247,9 +252,8 @@ export const products = [
     displayOrder: 1,
     productName: "Blueberry Crumble Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/blueberry-crumble-muffin.jpg"
@@ -259,9 +263,8 @@ export const products = [
     displayOrder: 2,
     productName: "Double Chocolate Chip Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/double-chocolate-chip-muffin.jpg"
@@ -271,9 +274,8 @@ export const products = [
     displayOrder: 2,
     productName: "Double Chocolate Chip Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/double-chocolate-chip-muffin.jpg"
@@ -283,9 +285,8 @@ export const products = [
     displayOrder: 3,
     productName: "Banana Nut Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/banana-nut-muffin.jpg"
@@ -295,45 +296,19 @@ export const products = [
     displayOrder: 3,
     productName: "Banana Nut Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/banana-nut-muffin.jpg"
   },
   {
     category: "Muffins",
-    displayOrder: 4,
-    productName: "Carrot Muffin",
-    optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
-    note: "",
-    active: "yes",
-    imageFilename: "/images/carrot-muffin.jpg"
-  },
-  {
-    category: "Muffins",
-    displayOrder: 4,
-    productName: "Carrot Muffin",
-    optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
-    note: "",
-    active: "yes",
-    imageFilename: "/images/carrot-muffin.jpg"
-  },
-  {
-    category: "Muffins",
     displayOrder: 5,
     productName: "Cinnamon Crumble Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/cinnamon-crumble-muffin.jpg"
@@ -343,9 +318,8 @@ export const products = [
     displayOrder: 5,
     productName: "Cinnamon Crumble Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/cinnamon-crumble-muffin.jpg"
@@ -355,9 +329,8 @@ export const products = [
     displayOrder: 6,
     productName: "Lemon Cranberry Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/lemon-cranberry-muffin.jpg"
@@ -367,9 +340,8 @@ export const products = [
     displayOrder: 6,
     productName: "Lemon Cranberry Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/lemon-cranberry-muffin.jpg"
@@ -379,9 +351,8 @@ export const products = [
     displayOrder: 7,
     productName: "Lemon Crumble Muffin",
     optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
+    box: muffinBoxes.snack,
+    specifications: "60 g",
     note: "",
     active: "yes",
     imageFilename: "/images/lemon-crumble-muffin.jpg"
@@ -391,36 +362,11 @@ export const products = [
     displayOrder: 7,
     productName: "Lemon Crumble Muffin",
     optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
+    box: muffinBoxes.full,
+    specifications: "100 g",
     note: "",
     active: "yes",
     imageFilename: "/images/lemon-crumble-muffin.jpg"
-  },
-  {
-    category: "Muffins",
-    displayOrder: 8,
-    productName: "Mocha Caramel Muffin",
-    optionName: "Snack Size",
-    price: "20 THB each",
-    salesUnit: "Minimum 16 pieces",
-    specifications: "60 gr each",
-    note: "",
-    active: "yes",
-    imageFilename: "/images/mocha-caramel-muffin.jpg"
-  },
-  {
-    category: "Muffins",
-    displayOrder: 8,
-    productName: "Mocha Caramel Muffin",
-    optionName: "Full Size",
-    price: "35 THB each",
-    salesUnit: "Minimum 6 pieces",
-    specifications: "100 gr each",
-    note: "",
-    active: "yes",
-    imageFilename: "/images/mocha-caramel-muffin.jpg"
   },
   {
     category: "Buns",
